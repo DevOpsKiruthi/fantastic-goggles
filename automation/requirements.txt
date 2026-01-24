@@ -1,0 +1,24 @@
+autogen-agentchat>=0.2.0
+autogen-ext
+openai>=1.0.0
+tiktoken>=0.5.0
+python-dotenv>=1.0.0
+
+# Azure SDK packages
+azure-identity==1.19.0
+azure-mgmt-resource==23.1.1
+azure-mgmt-web==7.2.0
+azure-mgmt-storage==21.2.1
+azure-mgmt-eventhub==11.0.0
+azure-mgmt-keyvault==10.3.1
+azure-mgmt-compute==32.0.0
+
+
+# Database
+pymongo==4.10.1
+
+# Environment
+python-dotenv==1.0.1
+
+# Utilities
+asyncio==3.4.3

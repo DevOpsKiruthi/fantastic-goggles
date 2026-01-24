@@ -1,0 +1,13 @@
+{
+  "name": "azure-validator",
+  "version": "1.0.0",
+  "dependencies": {
+    "@azure/identity": "^4.0.0",
+    "@azure/arm-appservice": "^14.0.0",
+    "@azure/arm-storage": "^18.0.0",
+    "@azure/arm-eventhub": "^5.0.0",
+    "@azure/arm-keyvault": "^3.0.0",
+    "@azure/arm-compute": "^21.0.0",
+    "dotenv": "^16.0.0"
+  }
+}

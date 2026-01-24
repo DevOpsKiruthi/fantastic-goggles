@@ -1,0 +1,201 @@
+{
+  "description": "Azure Deployment Validator - Required Read-Only Permissions",
+  "version": "1.0",
+  "required_roles": [
+    {
+      "role": "Reader",
+      "scope": "Resource Group Level",
+      "justification": "Required to read and validate deployed resources"
+    }
+  ],
+  "required_permissions": {
+    "common": [
+      "Microsoft.Resources/subscriptions/resourcegroups/read",
+      "Microsoft.Resources/subscriptions/resources/read"
+    ],
+    "function": [
+      "Microsoft.Web/sites/read",
+      "Microsoft.Web/serverfarms/read",
+      "Microsoft.Storage/storageAccounts/read"
+    ],
+    "storage": [
+      "Microsoft.Storage/storageAccounts/read",
+      "Microsoft.Storage/storageAccounts/blobServices/read",
+      "Microsoft.Storage/storageAccounts/tableServices/read",
+      "Microsoft.Storage/storageAccounts/queueServices/read"
+    ],
+    "eventhub": [
+      "Microsoft.EventHub/namespaces/read",
+      "Microsoft.EventHub/namespaces/eventhubs/read"
+    ],
+    "vm": [
+      "Microsoft.Compute/virtualMachines/read",
+      "Microsoft.Network/networkInterfaces/read",
+      "Microsoft.Network/virtualNetworks/read"
+    ],
+    "keyvault": [
+      "Microsoft.KeyVault/vaults/read"
+    ],
+    "cosmosdb": [
+      "Microsoft.DocumentDB/databaseAccounts/read"
+    ],
+    "appservice": [
+      "Microsoft.Web/sites/read",
+      "Microsoft.Web/serverfarms/read"
+    ]
+  },
+  "dependent_services": {
+    "function": {
+      "primary": "Microsoft.Web/sites",
+      "dependencies": [
+        {
+          "service": "Microsoft.Storage/storageAccounts",
+          "reason": "Azure Functions require a storage account for metadata",
+          "permissions": ["Microsoft.Storage/storageAccounts/read"]
+        },
+        {
+          "service": "Microsoft.Web/serverfarms",
+          "reason": "Functions run on App Service Plans",
+          "permissions": ["Microsoft.Web/serverfarms/read"]
+        }
+      ]
+    },
+    "vm": {
+      "primary": "Microsoft.Compute/virtualMachines",
+      "dependencies": [
+        {
+          "service": "Microsoft.Network/networkInterfaces",
+          "reason": "VMs require network interfaces",
+          "permissions": ["Microsoft.Network/networkInterfaces/read"]
+        },
+        {
+          "service": "Microsoft.Network/virtualNetworks",
+          "reason": "Network interfaces require virtual networks",
+          "permissions": ["Microsoft.Network/virtualNetworks/read"]
+        },
+        {
+          "service": "Microsoft.Storage/storageAccounts",
+          "reason": "VMs may use storage accounts for diagnostics",
+          "permissions": ["Microsoft.Storage/storageAccounts/read"]
+        }
+      ]
+    },
+    "appservice": {
+      "primary": "Microsoft.Web/sites",
+      "dependencies": [
+        {
+          "service": "Microsoft.Web/serverfarms",
+          "reason": "App Services run on App Service Plans",
+          "permissions": ["Microsoft.Web/serverfarms/read"]
+        }
+      ]
+    }
+  },
+  "notes": [
+    "All permissions are READ-ONLY",
+    "No write, delete, or modify permissions required",
+    "Service Principal should be granted 'Reader' role at Resource Group scope",
+    "Students' resource groups are unique and isolated"
+  ]
+}
+EOFcat > policy.json << 'EOF'
+{
+  "description": "Azure Deployment Validator - Required Read-Only Permissions",
+  "version": "1.0",
+  "required_roles": [
+    {
+      "role": "Reader",
+      "scope": "Resource Group Level",
+      "justification": "Required to read and validate deployed resources"
+    }
+  ],
+  "required_permissions": {
+    "common": [
+      "Microsoft.Resources/subscriptions/resourcegroups/read",
+      "Microsoft.Resources/subscriptions/resources/read"
+    ],
+    "function": [
+      "Microsoft.Web/sites/read",
+      "Microsoft.Web/serverfarms/read",
+      "Microsoft.Storage/storageAccounts/read"
+    ],
+    "storage": [
+      "Microsoft.Storage/storageAccounts/read",
+      "Microsoft.Storage/storageAccounts/blobServices/read",
+      "Microsoft.Storage/storageAccounts/tableServices/read",
+      "Microsoft.Storage/storageAccounts/queueServices/read"
+    ],
+    "eventhub": [
+      "Microsoft.EventHub/namespaces/read",
+      "Microsoft.EventHub/namespaces/eventhubs/read"
+    ],
+    "vm": [
+      "Microsoft.Compute/virtualMachines/read",
+      "Microsoft.Network/networkInterfaces/read",
+      "Microsoft.Network/virtualNetworks/read"
+    ],
+    "keyvault": [
+      "Microsoft.KeyVault/vaults/read"
+    ],
+    "cosmosdb": [
+      "Microsoft.DocumentDB/databaseAccounts/read"
+    ],
+    "appservice": [
+      "Microsoft.Web/sites/read",
+      "Microsoft.Web/serverfarms/read"
+    ]
+  },
+  "dependent_services": {
+    "function": {
+      "primary": "Microsoft.Web/sites",
+      "dependencies": [
+        {
+          "service": "Microsoft.Storage/storageAccounts",
+          "reason": "Azure Functions require a storage account for metadata",
+          "permissions": ["Microsoft.Storage/storageAccounts/read"]
+        },
+        {
+          "service": "Microsoft.Web/serverfarms",
+          "reason": "Functions run on App Service Plans",
+          "permissions": ["Microsoft.Web/serverfarms/read"]
+        }
+      ]
+    },
+    "vm": {
+      "primary": "Microsoft.Compute/virtualMachines",
+      "dependencies": [
+        {
+          "service": "Microsoft.Network/networkInterfaces",
+          "reason": "VMs require network interfaces",
+          "permissions": ["Microsoft.Network/networkInterfaces/read"]
+        },
+        {
+          "service": "Microsoft.Network/virtualNetworks",
+          "reason": "Network interfaces require virtual networks",
+          "permissions": ["Microsoft.Network/virtualNetworks/read"]
+        },
+        {
+          "service": "Microsoft.Storage/storageAccounts",
+          "reason": "VMs may use storage accounts for diagnostics",
+          "permissions": ["Microsoft.Storage/storageAccounts/read"]
+        }
+      ]
+    },
+    "appservice": {
+      "primary": "Microsoft.Web/sites",
+      "dependencies": [
+        {
+          "service": "Microsoft.Web/serverfarms",
+          "reason": "App Services run on App Service Plans",
+          "permissions": ["Microsoft.Web/serverfarms/read"]
+        }
+      ]
+    }
+  },
+  "notes": [
+    "All permissions are READ-ONLY",
+    "No write, delete, or modify permissions required",
+    "Service Principal should be granted 'Reader' role at Resource Group scope",
+    "Students' resource groups are unique and isolated"
+  ]
+}

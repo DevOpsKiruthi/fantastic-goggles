@@ -6,7 +6,7 @@ import asyncio
 import json
 import os
 from datetime import datetime
-from simple_policy_creator import SimplePolicyCreator
+from policy_generator import SimplePolicyCreator
 from validator_creator import ValidatorCreator
 from config import AzureConfig, FileManager
 

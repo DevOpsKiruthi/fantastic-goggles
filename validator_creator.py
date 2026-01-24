@@ -21,7 +21,81 @@ Create a JavaScript validation script that:
 Output ONLY complete, runnable JavaScript code."""
 
 
-class ValidatorCreator:
+cat > config.py << 'EOF'
+"""
+Configuration - Central settings for the entire system
+"""
+
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+
+class Config:
+    """System-wide configuration"""
+    
+    # Azure OpenAI Settings
+    AZURE_OPENAI_ENDPOINT = os.getenv("AZURE_OPENAI_ENDPOINT")
+    AZURE_OPENAI_API_KEY = os.getenv("AZURE_OPENAI_API_KEY")
+    AZURE_OPENAI_DEPLOYMENT = os.getenv("AZURE_OPENAI_DEPLOYMENT", "gpt-4o-mini")
+    AZURE_OPENAI_API_VERSION = os.getenv("AZURE_OPENAI_API_VERSION", "2024-12-01-preview")
+    
+    # Output Directories
+    OUTPUT_DIR = "generated_outputs"
+    QUESTIONS_DIR = f"{OUTPUT_DIR}/questions"
+    POLICIES_DIR = f"{OUTPUT_DIR}/policies"
+    VALIDATORS_DIR = f"{OUTPUT_DIR}/validators"
+    
+    # Database Settings (SQLite for now)
+    DATABASE_PATH = "azure_autogen.db"
+    
+    @classmethod
+    def validate(cls):
+        """Validate configuration"""
+        if not cls.AZURE_OPENAI_ENDPOINT or not cls.AZURE_OPENAI_API_KEY:
+            raise ValueError("Missing Azure OpenAI credentials in .env file")
+    
+    @classmethod
+    def create_directories(cls):
+        """Create all output directories"""
+        os.makedirs(cls.QUESTIONS_DIR, exist_ok=True)
+        os.makedirs(cls.POLICIES_DIR, exist_ok=True)
+        os.makedirs(cls.VALIDATORS_DIR, exist_ok=True)
+    
+    @classmethod
+    def get_model_client(cls):
+        """Get Azure OpenAI model client"""
+        cls.validate()
+        from autogen_ext.models.openai import AzureOpenAIChatCompletionClient
+        
+        return AzureOpenAIChatCompletionClient(
+            model=cls.AZURE_OPENAI_DEPLOYMENT,
+            api_version=cls.AZURE_OPENAI_API_VERSION,
+            azure_endpoint=cls.AZURE_OPENAI_ENDPOINT,
+            api_key=cls.AZURE_OPENAI_API_KEY,
+            model_info={
+                "vision": True,
+                "function_calling": True,
+                "json_output": True,
+                "structured_output": True,
+                "family": "gpt-4o",
+            }
+        )
+
+
+# Initialize directories on import
+Config.create_directories()
+
+
+if __name__ == "__main__":
+    print("Testing configuration...")
+    try:
+        Config.validate()
+        print("✅ Configuration valid!")
+    except ValueError as e:
+        print(f"❌ {e}")
+EOF class ValidatorCreator:
     """Creates JavaScript validation scripts"""
     
     def __init__(self):
